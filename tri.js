@@ -123,12 +123,36 @@ const traite = id => DEJA.has(id) || RETIRES_IDS.has(id);
   sauver();
 })();
 // tout ce qui a déjà reçu un oui ou un non, toutes playlists confondues
+// (plus ce qui a été trié sur l'autre appareil avant la synchro : tri-faits.js, mis à jour par Claude)
+const FAITS = typeof DEJA_TRIES !== 'undefined' ? DEJA_TRIES : {};
+const LETTRE = { o: 'oui', n: 'non', p: 'passe' };
 function dejaTries() {
   const g = {};
   for (const [, l] of SOURCES()) {
     for (const [id, d] of Object.entries(l.decisions || {})) if (d === 'oui' || d === 'non' || d === 'passe') g[id] = g[id] === 'oui' || g[id] === 'non' ? g[id] : d;
   }
+  for (const [id, c] of Object.entries(FAITS)) if (!g[id] && LETTRE[c]) g[id] = LETTRE[c];
   return g;
+}
+// un même morceau arrive souvent par plusieurs vidéos (clip, audio, live, chaîne « Topic »…) :
+// on le reconnaît aussi à son artiste principal et à son titre, pour ne jamais le juger deux fois
+function cleMorceau(artiste, titre) {
+  const a = norm(String(artiste || '').replace(/\s*-\s*topic$/i, '').split(/\s+(?:feat\.?|ft\.?|featuring|&|x|with|et)\s+|,/i)[0]);
+  const t = norm(String(titre || '').replace(/\s*[([].*?[)\]]/g, ' ').replace(/\s+(?:feat|ft)\.?\s.*$/i, ''));
+  return a && t ? a + '|' + t : null;
+}
+const CLES_SITE = new Set(MORC.map(m => cleMorceau(m.artiste, m.titre)).filter(Boolean));
+const CLES_FAITES = new Set(typeof CLES_TRIEES !== 'undefined' ? CLES_TRIEES : []);
+function infosCle(id) {
+  for (const [, l] of Object.entries(T.listes)) { const i = l.infos && l.infos[id]; if (i && i.titre) return i; }
+  return null;
+}
+const cleDe = id => { const i = infosCle(id); return i ? cleMorceau(i.artiste, i.titre) : null; };
+// les morceaux déjà jugés, reconnus par leur nom (quelle que soit la vidéo)
+function clesJugees(vus) {
+  const c = new Set(CLES_FAITES);
+  for (const id of Object.keys(vus)) { const k = cleDe(id); if (k) c.add(k); }
+  return c;
 }
 
 let toastMin = null;
@@ -494,13 +518,15 @@ function ouvrirTable() {
 function prochain(sauf) {
   const l = L();
   const vus = T.active === SITE ? {} : dejaTries();
+  const cles = T.active === SITE ? null : clesJugees(vus);
   const restants = [];
   for (const id of l.ids) {
     if (l.decisions[id]) continue;
-    if (T.active === MIX) { if (traite(id) || vus[id]) continue; }
+    const k = cles ? cleDe(id) : null;
+    if (T.active === MIX) { if (traite(id) || vus[id] || (k && (CLES_SITE.has(k) || cles.has(k)))) continue; }
     else if (T.active !== SITE) {
-      if (traite(id)) { l.decisions[id] = 'deja'; continue; }
-      if (vus[id]) { l.decisions[id] = 'vu'; continue; }
+      if (traite(id) || (k && CLES_SITE.has(k))) { l.decisions[id] = 'deja'; continue; }
+      if (vus[id] || (k && cles.has(k))) { l.decisions[id] = 'vu'; continue; }
     }
     if (id !== sauf) restants.push(id);
   }
