@@ -1922,10 +1922,10 @@ const MORCEAUX = [
     tags: ["soul", "funk", "70s", "motown"],
     energie: 5, etrange: 3, danse: 6 },
 
-  { titre: 'Happy Together', artiste: 'The Turtles', album: 'Happy Together',
-    lien: "https://music.youtube.com/watch?v=BqZ6sRHpWIk",
-    ambiance: "electrique", style: 'Pop sixties', annee: 1967, bpm: 120, voix: "chant",
-    tags: ["pop", "60s", "sunshine pop"],
+  { titre: 'Happy Together', artiste: 'Danny Chung', album: 'Happy Together (bande originale)',
+    lien: "https://music.youtube.com/watch?v=UJ-qLvBMBxU", secours: { lien: "https://music.youtube.com/watch?v=BqZ6sRHpWIk", note: "" },
+    ambiance: "electrique", style: 'Reprise des Turtles, fin du film de Wong Kar-wai', annee: 1997, bpm: 120, voix: "chant",
+    tags: ["pop", "reprise", "musique de film", "wong kar-wai"],
     energie: 6, etrange: 2, danse: 5 },
 
   { titre: 'Luxury Tax', artiste: 'Rick Ross', album: 'Mastermind',
@@ -2030,6 +2030,24 @@ const MORCEAUX = [
     tags: ["house", "électro", "club"],
     energie: 7, etrange: 4, danse: 8 },
 
+  { titre: "You're the Kind of Girl I Like", artiste: "Kwick", album: "Kwick",
+    lien: "https://music.youtube.com/watch?v=y2J6NXEkO8c",
+    ambiance: "soleil", style: "Funk de Memphis", annee: 1980, bpm: 112, voix: "chant",
+    tags: ["funk", "soul", "80s", "memphis"],
+    energie: 6, etrange: 6, danse: 8 },
+
+  { titre: "Niggas Got Me Fucked Up", artiste: "Project Pat", album: "Ghetty Green",
+    lien: "https://music.youtube.com/watch?v=H4F8HT_h5CM", secours: { lien: "https://music.youtube.com/watch?v=V9a4RtdDUeE", note: "" },
+    ambiance: "bitume", style: "Rap de Memphis", annee: 1999, bpm: 75, voix: "rap",
+    tags: ["rap", "memphis", "three 6 mafia", "90s"],
+    energie: 7, etrange: 6, danse: 5 },
+
+  { titre: "Waymond Cries", artiste: "Son Lux", album: "Everything Everywhere All at Once",
+    lien: "https://music.youtube.com/watch?v=tHgKe-J5t3o", bandcamp: "https://sonlux.bandcamp.com/album/everything-everywhere-all-at-once-original-motion-picture-soundtrack",
+    ambiance: "brume", style: "Musique de film", annee: 2022, bpm: 70, voix: "instru",
+    tags: ["musique de film", "a24", "émotion", "court"],
+    energie: 2, etrange: 4, danse: 0 },
+
   { titre: "Elevator Music (DJ set)", artiste: "Zack Fox", album: "Elevator Music",
     lien: "https://music.youtube.com/watch?v=iVZkcDOal7w", passages: ["15:19-16:18", "57:33-1:01:12"],
     ambiance: "bitume", style: "DJ set R&B et rap", bpm: 95, voix: "chant",
@@ -2043,8 +2061,7 @@ const RETIRES = [
   "https://music.youtube.com/watch?v=pEm8pFlF0d4", // Luiz Bonfá, Pernambuco (remplacé par Perdido de Amor le 29 nov.)
   "https://music.youtube.com/watch?v=xW0fRKvtIik", // Le Rat Luciano, Il est fou ce monde (remplacé par A bas les illusions le 29 nov.)
   "https://music.youtube.com/watch?v=pAoxRExDWNg", // Morricone, Once Upon a Time in America (Live), doublon
-  "https://music.youtube.com/watch?v=xVgAnCzWJcw", // Project Pat, lecture intégrée refusée (en attente d'un autre lien)
-  "https://music.youtube.com/watch?v=tHgKe-J5t3o", // Son Lux, Waymond Cries, lecture intégrée refusée (en attente d'un autre lien)
+  "https://music.youtube.com/watch?v=xVgAnCzWJcw", // Project Pat, lecture intégrée refusée (remplacé par une autre vidéo)
   "https://music.youtube.com/watch?v=ZshgEA1jkac", // The Putz, pas le bon morceau
   "https://music.youtube.com/watch?v=wC2K5xiBj1I", // João Gilberto, Estate, chaîne non officielle (déjà sur le site)
   "https://music.youtube.com/watch?v=yetGML1gWow", // UGK, Int'l Players Anthem, autre vidéo (déjà sur le site)
