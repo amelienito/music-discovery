@@ -1434,12 +1434,6 @@ const MORCEAUX = [
     tags: ["soul", "rétro", "orage", "groove"],
     energie: 4, etrange: 6, danse: 4 },
 
-  { titre: "(titre invisible)", artiste: "Emma Vansen",
-    lien: "https://music.youtube.com/watch?v=3MsW-OuXiIo", note: "Elles avancent doucement",
-    ambiance: "brume", style: "Pop lo-fi", bpm: 90, voix: "chant",
-    tags: ["lo-fi", "indie pop", "rêveur", "doux"],
-    energie: 2, etrange: 7, danse: 2 },
-
   { titre: "Quand j'serais grand", artiste: "Fabe", album: "Détournement de son",
     lien: "https://music.youtube.com/watch?v=-VJsvx2UAR0",
     ambiance: "bitume", style: "Rap français", annee: 1998, bpm: 92, voix: "rap",
@@ -1489,6 +1483,398 @@ const MORCEAUX = [
     ambiance: "soleil", style: "Reprise au kalimba", bpm: 110, voix: "instru",
     tags: ["jeux vidéo", "zelda", "kalimba", "doux"],
     energie: 2, etrange: 3, danse: 2 },
+
+  // ajouts du 29 nov. (table de tri) ; Igouh remis
+
+  { titre: "MINIBUS AVEC LES PETITS", artiste: "Igouh", album: "l'argent 2 la caf vol.2",
+    lien: "https://music.youtube.com/watch?v=4xeY7BinY9E",
+    ambiance: "bitume", style: "Rap français", annee: 2024, bpm: 140, voix: "rap",
+    tags: ["rap", "france", "trap", "nocturne"],
+    energie: 7, etrange: 6, danse: 6 },
+
+  { titre: "I Was the Life of the Party", artiste: "The Dramatics",
+    lien: "https://music.youtube.com/watch?v=eUmVdfcwA38",
+    ambiance: "soleil", style: "Soul 70s", bpm: 96, voix: "chant",
+    tags: ["soul", "70s", "groove"],
+    energie: 5, etrange: 2, danse: 6 },
+
+  { titre: "São Paulo", artiste: "Chic",
+    lien: "https://music.youtube.com/watch?v=wymXokmuVas",
+    ambiance: "soleil", style: "Disco funk", annee: 1977, bpm: 112, voix: "instru",
+    tags: ["disco", "funk", "instrumental"],
+    energie: 6, etrange: 3, danse: 7 },
+
+  { titre: "Luanna's Theme", artiste: "Grant Green",
+    lien: "https://music.youtube.com/watch?v=2xRLOESCBz0",
+    ambiance: "soleil", style: "Jazz funk", bpm: 96, voix: "instru",
+    tags: ["jazz", "guitare", "groove"],
+    energie: 5, etrange: 2, danse: 5 },
+
+  { titre: "Doralice", artiste: "Stan Getz",
+    lien: "https://music.youtube.com/watch?v=hU3IUUIZxEg",
+    ambiance: "soleil", style: "Bossa nova", annee: 1964, bpm: 130, voix: "chant",
+    tags: ["bossa nova", "jazz", "brésil"],
+    energie: 4, etrange: 2, danse: 5 },
+
+  { titre: "My Romance", artiste: "Gene Ammons",
+    lien: "https://music.youtube.com/watch?v=tmiy4kaBdhE",
+    ambiance: "brume", style: "Jazz ballade", bpm: 70, voix: "instru",
+    tags: ["jazz", "saxophone", "ballade", "nocturne"],
+    energie: 2, etrange: 2, danse: 1 },
+
+  { titre: "I Still Can't Sleep", artiste: "Bernard Herrmann", album: "Taxi Driver",
+    lien: "https://music.youtube.com/watch?v=cmDgfzpKw5w",
+    ambiance: "brume", style: "BO de film", annee: 1976, bpm: 72, voix: "instru",
+    tags: ["bo", "taxi driver", "saxophone", "nocturne"],
+    energie: 3, etrange: 4, danse: 1 },
+
+  { titre: "C12H16N2 (Alternate Intro)", artiste: "Action Bronson",
+    lien: "https://music.youtube.com/watch?v=OTtS4K1nZrk",
+    ambiance: "bitume", style: "Rap new-yorkais", bpm: 88, voix: "rap",
+    tags: ["rap", "new york", "samples"],
+    energie: 5, etrange: 5, danse: 3 },
+
+  { titre: "Plus Crier", artiste: "At the Mall",
+    lien: "https://music.youtube.com/watch?v=xTIhLjw5VdQ",
+    ambiance: "brume", style: "Électro rêveuse", bpm: 100, voix: "chant",
+    tags: ["électro", "rêveur", "lo-fi"],
+    energie: 4, etrange: 6, danse: 4 },
+
+  { titre: "Estate", artiste: "Chet Baker & Philip Catherine",
+    lien: "https://music.youtube.com/watch?v=7DphvJYpDcE",
+    ambiance: "brume", style: "Jazz", bpm: 80, voix: "chant",
+    tags: ["jazz", "trompette", "ballade", "nocturne"],
+    energie: 2, etrange: 2, danse: 1 },
+
+  { titre: "Monk Theme (Extended Version)", artiste: "Jeff Beal", album: "Monk",
+    lien: "https://music.youtube.com/watch?v=kXEMxPzxE68",
+    ambiance: "soleil", style: "Générique de série", annee: 2002, bpm: 104, voix: "instru",
+    tags: ["série", "générique", "jazz"],
+    energie: 4, etrange: 4, danse: 3 },
+
+  { titre: "Le temps immobile", artiste: "Pierre Van Dormael", album: "Mr. Nobody",
+    lien: "https://music.youtube.com/watch?v=DQmwsTu-vN4",
+    ambiance: "ailleurs", style: "BO de film", annee: 2009, bpm: 70, voix: "instru",
+    tags: ["bo", "mr nobody", "contemplatif"],
+    energie: 2, etrange: 5, danse: 0 },
+
+  { titre: "Hunter March", artiste: "Yoshihisa Hirano", album: "Hunter x Hunter (2011)",
+    lien: "https://music.youtube.com/watch?v=jersTAF8uyc",
+    ambiance: "epopee", style: "BO d'anime", annee: 2011, bpm: 120, voix: "instru",
+    tags: ["anime", "hunter x hunter", "japon", "bo"],
+    energie: 6, etrange: 4, danse: 3 },
+
+  { titre: "SLOW MIX 07/02/18", artiste: "klm",
+    lien: "https://music.youtube.com/watch?v=L0adZU_MSrc", long: true,
+    ambiance: "brume", style: "Mix lent", annee: 2018, bpm: 80, voix: "instru",
+    tags: ["mix", "slow", "nocturne", "long"],
+    energie: 2, etrange: 5, danse: 2 },
+
+  { titre: "I Love (Mimi, Moms, Kev)", artiste: "Ka",
+    lien: "https://music.youtube.com/watch?v=GcntzQqAr_M",
+    ambiance: "bitume", style: "Rap new-yorkais", bpm: 76, voix: "rap",
+    tags: ["rap", "new york", "introspectif"],
+    energie: 3, etrange: 5, danse: 1 },
+
+  { titre: "Hand Me Downs", artiste: "Mac Miller", album: "Swimming",
+    lien: "https://music.youtube.com/watch?v=ch61FWw3XYY",
+    ambiance: "brume", style: "Rap mélancolique", annee: 2018, bpm: 78, voix: "rap",
+    tags: ["rap", "mélancolique", "doux"],
+    energie: 3, etrange: 3, danse: 2 },
+
+  { titre: "Chinese Translation", artiste: "M. Ward",
+    lien: "https://music.youtube.com/watch?v=eS3f2nXsmLg",
+    ambiance: "brume", style: "Folk", annee: 2006, bpm: 100, voix: "chant",
+    tags: ["folk", "guitare", "doux"],
+    energie: 3, etrange: 3, danse: 2 },
+
+  { titre: "(No One Knows Me) Like the Piano", artiste: "Sampha", album: "Process",
+    lien: "https://music.youtube.com/watch?v=GkDSaWO3G4E",
+    ambiance: "brume", style: "Soul au piano", annee: 2017, bpm: 70, voix: "chant",
+    tags: ["piano", "soul", "intime"],
+    energie: 2, etrange: 3, danse: 0 },
+
+  { titre: "Estate", artiste: "João Gilberto", album: "Amoroso",
+    lien: "https://music.youtube.com/watch?v=c8VKNzbzX4o",
+    ambiance: "soleil", style: "Bossa nova", annee: 1977, bpm: 90, voix: "chant",
+    tags: ["bossa nova", "brésil", "doux"],
+    energie: 2, etrange: 2, danse: 2 },
+
+  { titre: "HB2U", artiste: "Isaiah Rashad", album: "The House Is Burning",
+    lien: "https://music.youtube.com/watch?v=GrFjEjpFbwo",
+    ambiance: "brume", style: "Rap planant", annee: 2021, bpm: 72, voix: "rap",
+    tags: ["rap", "planant", "sudiste"],
+    energie: 3, etrange: 4, danse: 3 },
+
+  { titre: "tiC taC", artiste: "capsule",
+    lien: "https://music.youtube.com/watch?v=bPgi5XGhJNY",
+    ambiance: "electrique", style: "Électro-pop japonaise", bpm: 124, voix: "chant",
+    tags: ["électro", "japon", "pop"],
+    energie: 6, etrange: 5, danse: 7 },
+
+  { titre: "Numb", artiste: "Men I Trust",
+    lien: "https://music.youtube.com/watch?v=HwBFSyIcIFI",
+    ambiance: "brume", style: "Dream pop", bpm: 92, voix: "chant",
+    tags: ["dream pop", "doux", "indie"],
+    energie: 3, etrange: 3, danse: 4 },
+
+  { titre: "MOUSSA", artiste: "Enchantée Julia",
+    lien: "https://music.youtube.com/watch?v=qHJ4-xAn-1U",
+    ambiance: "bitume", style: "Rap français", bpm: 120, voix: "rap",
+    tags: ["rap", "france", "nouvelle école"],
+    energie: 6, etrange: 6, danse: 5 },
+
+  { titre: "Cement Shoes", artiste: "DJ Spanish Fly",
+    lien: "https://music.youtube.com/watch?v=sjQF45W5jYU",
+    ambiance: "bitume", style: "Memphis rap", bpm: 80, voix: "rap",
+    tags: ["rap", "memphis", "sombre", "lo-fi"],
+    energie: 5, etrange: 7, danse: 4 },
+
+  { titre: "YOD Body", artiste: "Nicholas Craven",
+    lien: "https://music.youtube.com/watch?v=ufiIBffjIvY",
+    ambiance: "bitume", style: "Beat à samples", bpm: 84, voix: "instru",
+    tags: ["beat", "samples", "boom bap"],
+    energie: 4, etrange: 4, danse: 3 },
+
+  { titre: "The Bed", artiste: "Herbie Hancock",
+    lien: "https://music.youtube.com/watch?v=We0yZtBuJW8",
+    ambiance: "brume", style: "Jazz", bpm: 80, voix: "instru",
+    tags: ["jazz", "piano", "nocturne"],
+    energie: 3, etrange: 4, danse: 2 },
+
+  { titre: "Arabesque n° 2", artiste: "Debussy, Simon Trpčeski",
+    lien: "https://music.youtube.com/watch?v=Seh3gK3fMZc",
+    ambiance: "soleil", style: "Piano", bpm: 120, voix: "instru",
+    tags: ["classique", "piano", "debussy"],
+    energie: 4, etrange: 2, danse: 1 },
+
+  { titre: "Mr Blue", artiste: "Catherine Feeny",
+    lien: "https://music.youtube.com/watch?v=pvfzcGbOzqg",
+    ambiance: "brume", style: "Folk", bpm: 84, voix: "chant",
+    tags: ["folk", "doux", "mélancolique"],
+    energie: 2, etrange: 3, danse: 1 },
+
+  { titre: "Our Love, Pt. 2", artiste: "Calibre",
+    lien: "https://music.youtube.com/watch?v=VZwNH2t3fTg",
+    ambiance: "piste", style: "Drum and bass liquide", bpm: 174, voix: "chant",
+    tags: ["drum and bass", "liquide", "nocturne"],
+    energie: 6, etrange: 3, danse: 6 },
+
+  { titre: "A Love Story", artiste: "Kurt Kuenne",
+    lien: "https://music.youtube.com/watch?v=CamsaCGbvQk",
+    ambiance: "brume", style: "Musique de film", bpm: 80, voix: "instru",
+    tags: ["bo", "piano", "émouvant"],
+    energie: 2, etrange: 3, danse: 0 },
+
+  { titre: "Dynamic Duo", artiste: "Kasher Quon & Teejayx6",
+    lien: "https://music.youtube.com/watch?v=Tjz1pJG-qHQ",
+    ambiance: "bitume", style: "Scam rap de Détroit", annee: 2019, bpm: 110, voix: "rap",
+    tags: ["rap", "détroit", "scam rap", "drôle"],
+    energie: 7, etrange: 7, danse: 5 },
+
+  { titre: "If Only I Could (Liem Remix)", artiste: "Fusion Groove Orchestra",
+    lien: "https://music.youtube.com/watch?v=lcyvN9HD_kM",
+    ambiance: "piste", style: "House", bpm: 122, voix: "chant",
+    tags: ["house", "groove", "soul"],
+    energie: 6, etrange: 3, danse: 8 },
+
+  { titre: "Walkin", artiste: "Denzel Curry", album: "Melt My Eyez See Your Future",
+    lien: "https://music.youtube.com/watch?v=WYT4gMDHYZw",
+    ambiance: "bitume", style: "Rap", annee: 2022, bpm: 90, voix: "rap",
+    tags: ["rap", "floride", "samples"],
+    energie: 6, etrange: 3, danse: 4 },
+
+  { titre: "CREAKIN", artiste: "SALIMATA",
+    lien: "https://music.youtube.com/watch?v=sC--UEhtBGE",
+    ambiance: "bitume", style: "Rap", bpm: 130, voix: "rap",
+    tags: ["rap", "club"],
+    energie: 7, etrange: 6, danse: 6 },
+
+  { titre: "Megaman", artiste: "Lincoln.",
+    lien: "https://music.youtube.com/watch?v=UdIIp4y9LMw",
+    ambiance: "electrique", style: "Beat", bpm: 90, voix: "instru",
+    tags: ["beat", "jeux vidéo", "rétro"],
+    energie: 5, etrange: 5, danse: 4 },
+
+  { titre: "Ghariba", artiste: "Hanan",
+    lien: "https://music.youtube.com/watch?v=jEi9bHjOLr8",
+    ambiance: "ailleurs", style: "Chanson", bpm: 90, voix: "chant",
+    tags: ["arabe", "chant", "mélancolique"],
+    energie: 3, etrange: 5, danse: 3 },
+
+  { titre: "Ristorante", artiste: "Vincent Delerm",
+    lien: "https://music.youtube.com/watch?v=DDJn670PeqU",
+    ambiance: "soleil", style: "Chanson française", bpm: 100, voix: "chant",
+    tags: ["chanson", "france", "piano"],
+    energie: 3, etrange: 4, danse: 2 },
+
+  { titre: "Bonita Applebum", artiste: "A Tribe Called Quest",
+    lien: "https://music.youtube.com/watch?v=dSJ0NEZ8q-8",
+    ambiance: "soleil", style: "Rap jazzy", annee: 1990, bpm: 95, voix: "rap",
+    tags: ["rap", "new york", "jazzy", "90s"],
+    energie: 5, etrange: 3, danse: 6 },
+
+  { titre: "Every Summertime", artiste: "NIKI",
+    lien: "https://music.youtube.com/watch?v=UyMvBWVGaOA", debut: 131,
+    ambiance: "soleil", style: "Pop rétro", annee: 2021, bpm: 100, voix: "chant",
+    tags: ["pop", "soul", "été"],
+    energie: 5, etrange: 2, danse: 6 },
+
+  { titre: "Outro", artiste: "Jockstrap",
+    lien: "https://music.youtube.com/watch?v=J23cu7vsOz4",
+    ambiance: "ailleurs", style: "Pop expérimentale", bpm: 90, voix: "chant",
+    tags: ["expérimental", "pop", "étrange"],
+    energie: 3, etrange: 8, danse: 2 },
+
+  { titre: "Cats on Mars", artiste: "SEATBELTS", album: "Cowboy Bebop",
+    lien: "https://music.youtube.com/watch?v=ZTVn6Mse_xQ",
+    ambiance: "ailleurs", style: "BO d'anime", annee: 1998, bpm: 90, voix: "chant",
+    tags: ["anime", "cowboy bebop", "japon"],
+    energie: 3, etrange: 5, danse: 2 },
+
+  { titre: "Rain", artiste: "Ryuichi Sakamoto", album: "Le Dernier Empereur",
+    lien: "https://music.youtube.com/watch?v=PY5LQQlvWLE",
+    ambiance: "epopee", style: "BO de film", annee: 1987, bpm: 140, voix: "instru",
+    tags: ["bo", "orchestre", "cordes"],
+    energie: 6, etrange: 3, danse: 2 },
+
+  { titre: "We Ain't Playin'", artiste: "Gangsta Boo",
+    lien: "https://music.youtube.com/watch?v=A22VTf_yGiA",
+    ambiance: "bitume", style: "Memphis rap", bpm: 75, voix: "rap",
+    tags: ["rap", "memphis", "sombre"],
+    energie: 6, etrange: 5, danse: 5 },
+
+  { titre: "sur le bras", artiste: "TIPI MOBB feat. 3.14",
+    lien: "https://music.youtube.com/watch?v=aFzUwS3LKTc",
+    ambiance: "bitume", style: "Rap français", bpm: 140, voix: "rap",
+    tags: ["rap", "france", "nouvelle école"],
+    energie: 6, etrange: 6, danse: 5 },
+
+  { titre: "Turn Off the Lights", artiste: "Teddy Pendergrass",
+    lien: "https://music.youtube.com/watch?v=DmY1gtiNjHw",
+    ambiance: "brume", style: "Soul", annee: 1979, bpm: 70, voix: "chant",
+    tags: ["soul", "sensuel", "70s"],
+    energie: 3, etrange: 2, danse: 4 },
+
+  { titre: "For Your Love", artiste: "Hiroshi Sato",
+    lien: "https://music.youtube.com/watch?v=ChCbeaVooAM",
+    ambiance: "soleil", style: "City pop", bpm: 100, voix: "chant",
+    tags: ["city pop", "japon", "soleil"],
+    energie: 4, etrange: 3, danse: 5 },
+
+  { titre: "Clair de Lune", artiste: "Debussy, Martin Jones",
+    lien: "https://music.youtube.com/watch?v=W2PAPayIkV8",
+    ambiance: "brume", style: "Piano", bpm: 60, voix: "instru",
+    tags: ["classique", "piano", "debussy", "nocturne"],
+    energie: 1, etrange: 2, danse: 0 },
+
+  { titre: "Lemonade", artiste: "Gucci Mane",
+    lien: "https://music.youtube.com/watch?v=JLgrxZcWB6U",
+    ambiance: "bitume", style: "Trap", annee: 2009, bpm: 140, voix: "rap",
+    tags: ["rap", "atlanta", "trap"],
+    energie: 7, etrange: 4, danse: 7 },
+
+  { titre: "Down for the Third Time", artiste: "Bobby Caldwell",
+    lien: "https://music.youtube.com/watch?v=u5KNXt8p1Vk",
+    ambiance: "soleil", style: "Soul", bpm: 96, voix: "chant",
+    tags: ["soul", "aor", "doux"],
+    energie: 4, etrange: 2, danse: 4 },
+
+  { titre: "Brasilian Skies", artiste: "Masayoshi Takanaka",
+    lien: "https://music.youtube.com/watch?v=k0ynTKJZirg",
+    ambiance: "soleil", style: "Fusion japonaise", bpm: 116, voix: "instru",
+    tags: ["fusion", "japon", "guitare", "été"],
+    energie: 6, etrange: 4, danse: 6 },
+
+  { titre: "Who Knows Where the Time Goes (Live)", artiste: "Nina Simone",
+    lien: "https://music.youtube.com/watch?v=7XTR6JHdaFs",
+    ambiance: "brume", style: "Chanson live", annee: 1969, bpm: 70, voix: "chant",
+    tags: ["live", "piano", "mélancolique"],
+    energie: 2, etrange: 3, danse: 0 },
+
+  { titre: "SWEET / I THOUGHT YOU WANTED TO DANCE", artiste: "Tyler, The Creator", album: "CALL ME IF YOU GET LOST",
+    lien: "https://music.youtube.com/watch?v=MTpKbVYoPds",
+    ambiance: "soleil", style: "Rap soleil", annee: 2021, bpm: 96, voix: "chant",
+    tags: ["rap", "soul", "long", "été"],
+    energie: 5, etrange: 5, danse: 6 },
+
+  { titre: "Something to Rap About", artiste: "Freddie Gibbs", album: "Alfredo",
+    lien: "https://music.youtube.com/watch?v=UHzY8g13tQc",
+    ambiance: "bitume", style: "Rap", annee: 2021, bpm: 82, voix: "rap",
+    tags: ["rap", "samples", "the alchemist"],
+    energie: 4, etrange: 3, danse: 3 },
+
+  { titre: "Jul 27th", artiste: "Westside Gunn",
+    lien: "https://music.youtube.com/watch?v=O-p8_X661hk", debut: 58,
+    ambiance: "bitume", style: "Rap de Buffalo", bpm: 84, voix: "rap",
+    tags: ["rap", "griselda", "sombre"],
+    energie: 5, etrange: 5, danse: 3 },
+
+  { titre: "God's Magnetic Pull", artiste: "Navy Blue",
+    lien: "https://music.youtube.com/watch?v=j-qDmbJMu-s",
+    ambiance: "brume", style: "Rap introspectif", bpm: 76, voix: "rap",
+    tags: ["rap", "lo-fi", "introspectif"],
+    energie: 3, etrange: 5, danse: 2 },
+
+  { titre: "nothin2say (Never Forget)", artiste: "MIKE",
+    lien: "https://music.youtube.com/watch?v=jqBiVUekt1Y", debut: 35,
+    ambiance: "brume", style: "Rap lo-fi", bpm: 80, voix: "rap",
+    tags: ["rap", "lo-fi", "new york"],
+    energie: 3, etrange: 6, danse: 2 },
+
+  { titre: "Prototype", artiste: "OutKast", album: "The Love Below",
+    lien: "https://music.youtube.com/watch?v=uMjN_yB1jxI",
+    ambiance: "soleil", style: "Soul funk", annee: 2003, bpm: 80, voix: "chant",
+    tags: ["soul", "funk", "atlanta", "amour"],
+    energie: 4, etrange: 4, danse: 4 },
+
+  { titre: "Pointless", artiste: "Duñe",
+    lien: "https://music.youtube.com/watch?v=EOINzpeODOc",
+    ambiance: "brume", style: "R&B", bpm: 90, voix: "chant",
+    tags: ["rnb", "doux"],
+    energie: 3, etrange: 4, danse: 3 },
+
+  { titre: "Gucci Casket", artiste: "Armani Caesar feat. Conway The Machine",
+    lien: "https://music.youtube.com/watch?v=mzWho_Pgn30",
+    ambiance: "bitume", style: "Rap de Buffalo", bpm: 86, voix: "rap",
+    tags: ["rap", "griselda"],
+    energie: 6, etrange: 4, danse: 4 },
+
+  { titre: "Millennium", artiste: "OutKast", album: "ATLiens",
+    lien: "https://music.youtube.com/watch?v=SJuMFkj6dzQ",
+    ambiance: "bitume", style: "Rap d'Atlanta", annee: 1996, bpm: 90, voix: "rap",
+    tags: ["rap", "atlanta", "90s"],
+    energie: 5, etrange: 4, danse: 5 },
+
+  { titre: "Oh Girl", artiste: "The Chi-Lites",
+    lien: "https://music.youtube.com/watch?v=wFNG7lenZPQ",
+    ambiance: "brume", style: "Soul", annee: 1972, bpm: 70, voix: "chant",
+    tags: ["soul", "harmonica", "ballade"],
+    energie: 2, etrange: 2, danse: 2 },
+
+  { titre: "Dear Winter", artiste: "Larry June",
+    lien: "https://music.youtube.com/watch?v=Q3wejBptcoU",
+    ambiance: "soleil", style: "Rap de la Baie", bpm: 88, voix: "rap",
+    tags: ["rap", "californie", "cool"],
+    energie: 4, etrange: 3, danse: 4 },
+
+  { titre: "Score", artiste: "X-MEN",
+    lien: "https://music.youtube.com/watch?v=Bj34ARygHhw",
+    ambiance: "bitume", style: "Rap new-yorkais", bpm: 92, voix: "rap",
+    tags: ["rap", "new york", "90s"],
+    energie: 6, etrange: 4, danse: 4 },
+
+  { titre: "Self Love", artiste: "MAVI",
+    lien: "https://music.youtube.com/watch?v=rpdQO8I41a4",
+    ambiance: "bitume", style: "Rap", bpm: 80, voix: "rap",
+    tags: ["rap", "introspectif", "soul"],
+    energie: 4, etrange: 4, danse: 3 },
+
+  { titre: "Ave verum corpus", artiste: "Mozart, Symphonieorchester des Bayerischen Rundfunks",
+    lien: "https://music.youtube.com/watch?v=xvyqeCvvF5w", note: "Non bravo quand même",
+    ambiance: "brume", style: "Chœur", bpm: 60, voix: "chant",
+    tags: ["classique", "chœur", "mozart"],
+    energie: 1, etrange: 2, danse: 0 },
 ];
 
 /* Les morceaux retirés exprès (ancienne version, doublon…) : la table de tri
@@ -1535,7 +1921,6 @@ const RETIRES = [
   "https://music.youtube.com/watch?v=pNPw1PZboWI", // Alba Lamar, Swing and Jump (retiré le 24 nov.)
   "https://music.youtube.com/watch?v=sgqtFZ9S5sA", // Mozart, London Mozart Players, Concerto pour piano n° 21 : II. Andante (retiré le 24 nov.)
   "https://music.youtube.com/watch?v=826mxiKjoP0", // The Strokes, The Adults Are Talking (retiré le 24 nov.)
-  "https://music.youtube.com/watch?v=4xeY7BinY9E", // Igouh, MINIBUS AVEC LES PETITS (retiré le 24 nov.)
   "https://music.youtube.com/watch?v=PXIuSHT4YoE", // D.R.I., Hooked (Remastered) (retiré le 24 nov.)
   "https://music.youtube.com/watch?v=TIBbr_u9gBc", // Larry June, Private Valet (retiré le 24 nov.)
   "https://music.youtube.com/watch?v=9Yy4-LCOi34", // beabadoobee, Glue Song (feat. Clairo) (retiré le 24 nov.)
@@ -1554,4 +1939,24 @@ const RETIRES = [
   "https://music.youtube.com/watch?v=9kznlAwE-8o", // Eminem, Mockingbird (retiré le 24 nov.)
   "https://music.youtube.com/watch?v=B51xiSIIaco", // La Fouine feat. J-Mi Sissoko, L'unité (retiré le 24 nov.)
   "https://music.youtube.com/watch?v=Ve3UoaTj7YE", // Nakk, Chanson triste (retiré le 24 nov.)
+  "https://music.youtube.com/watch?v=3MsW-OuXiIo", // Emma Vansen, (titre invisible) (retiré le 29 nov.)
+  "https://music.youtube.com/watch?v=HXsRd2BI1Dc", // JAY-Z feat. Dr. Dre, Rakim & Truth Hurts, The Watcher 2 (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=PtDaNAL1gOg", // Chief Keef feat. Tierra Whack, Banded Up (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=ucIYVFy6S-c", // Skefre, BIBERON (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=VtgP0eGO4DI", // La Mano 1.9, Gazo & La Rvfleuze, ATL (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=2b5hcyJPFAQ", // Le Rat Luciano & GRÜNT, MERCI AU REVOIR (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=LSM1EwVm_7c", // JeanJass, Faune marine (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=Nrz1YGx5-_Q", // LEDOUBLE & GAL, OCARINA THEME (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=7GZ-6HAdv7w", // The Isley Brothers, The Pride, Pts. 1 & 2 (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=JcljzvUgoAQ", // Sade, Pearls (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=QAla_ISKiyo", // LinLin, MUSIC (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=ygyno6J_AyQ", // Aya Nakamura & La Rvfleuze, Sexy Nana (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=tCj86Ij-tA0", // Ninajirachi, Sing Good (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=R9Y6Hb7UjsQ", // 070 Shake, Sin (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=lM133qamEhM", // Lola Young, how long will it take to walk a mile? (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=9PJYdRVq9Ik", // Maddie Ashman, Dark (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=t0XXkZaC25o", // Takeo Yamashita, さよなら砂山 (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=inHes0rZVtM", // arøne, je fais pleurer les hommes (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=OOQ4wWMoYjw", // ABSOLEM, 50cl (écarté le 29 nov.)
+  "https://music.youtube.com/watch?v=9ubW18FTnDA", // Andrew Magenta, Cocard (écarté le 29 nov.)
 ];
