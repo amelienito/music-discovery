@@ -638,8 +638,23 @@
     <p class="memoire" id="memoire">Tes choix et tes commentaires sont enregistrés au fur et à mesure dans ce navigateur. Un morceau déjà trié, ou déjà sur le site, n'est jamais reproposé, même dans une autre playlist.</p>
     <p class="memoire" id="avis-ios" hidden>Sur iPhone, Safari comme Chrome cachent ton compte YouTube aux vidéos intégrées : même avec YouTube Premium, tu as les pubs. Pour trier sans pub : utilise un ordinateur avec Chrome connecté à YouTube. Ou, sur l'iPhone, connecte-toi sur youtube.com dans Safari et coupe « Empêcher le suivi intersites » (Réglages, Apps, Safari) le temps du tri.</p>
     <div class="listes" id="listes"></div>
+    <div class="synchro" id="synchro-auto">
+      <p><b>Synchro automatique</b> <span id="sync-etat" class="memoire"></span></p>
+      <div id="sync-off">
+        <p class="memoire">Tes choix, révisions et commentaires sont enregistrés dans un espace privé de ton compte GitHub, et chaque appareil s'y met à jour tout seul. Colle ici ton jeton GitHub (sur le premier appareil) ou le code d'appairage (sur les suivants) :</p>
+        <div class="ligne"><input id="sync-cle" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… ou MDSYNC:…" style="flex:1;min-width:0;min-height:42px;padding:0 10px;border:0;border-bottom:1.5px solid var(--encre);background:transparent;font:inherit;color:inherit">
+        <button class="bouton" id="sync-activer">Activer</button></div>
+      </div>
+      <div id="sync-on" hidden>
+        <div class="ligne">
+          <button class="bouton bouton-clair" id="sync-maintenant">Synchroniser maintenant</button>
+          <button class="bouton bouton-clair" id="sync-appairage">Copier le code d'appairage</button>
+          <button class="lien" id="sync-arreter">Arrêter sur cet appareil</button>
+        </div>
+      </div>
+    </div>
     <div class="synchro">
-      <p><b>Téléphone et ordi</b> : copie ta progression sur l'un, colle-la sur l'autre. Choix, révisions et commentaires s'additionnent ; pour un même commentaire, le plus récent gagne.</p>
+      <p><b>À la main</b> : copie ta progression sur l'un, colle-la sur l'autre. Choix, révisions et commentaires s'additionnent ; pour un même commentaire, le plus récent gagne.</p>
       <div class="ligne">
         <button class="bouton bouton-clair" id="synchro-copier">Copier la progression</button>
         <button class="bouton bouton-clair" id="synchro-coller">Coller la progression</button>
@@ -799,6 +814,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js?v=44"></script>
-<script src="tri.js?v=37"></script>
+<script src="tri.js?v=40"></script>
 </body>
 </html>

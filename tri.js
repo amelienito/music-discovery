@@ -14,6 +14,11 @@ const $ = s => document.querySelector(s);
 const CLE = 'md-tri-v1';
 const charger = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } };
 let alerteMemoire = false;
+// synchro automatique (voir en bas du fichier)
+const SYNC = 'md-tri-sync';
+let sync = (() => { try { return JSON.parse(localStorage.getItem(SYNC) || 'null'); } catch (e) { return null; } })();
+let syncEnCours = false, syncMinuterie = null, syncDerniere = 0;
+
 // filet de sécurité : une copie de secours, jamais écrasée par une progression vide,
 // et un onglet resté ouvert ailleurs n'a plus le droit d'écraser ce qu'un autre onglet vient d'enregistrer
 const SECOURS = 'md-tri-secours';
@@ -36,6 +41,7 @@ const sauver = () => {
     if (txt === localStorage.getItem(CLE)) return; // rien n'a changé : on n'écrit pas (et on ne réveille pas les autres onglets)
     revConnue = revStockee() + 1;
     localStorage.setItem(REV, revConnue);
+    planifierSynchro();
     localStorage.setItem(CLE, txt);
     if (Object.keys(T.listes || {}).length) localStorage.setItem(SECOURS, txt);
   }
@@ -61,7 +67,8 @@ T.ressentis = T.ressentis || {};// énergie / étrange / danse, quand tu les as 
 T.tard = T.tard || {};
 T.reecouter = T.reecouter || {}; // « à réécouter » : ta liste perso, en plus du oui ou du non          // « oui, mais commentaire plus tard »
 T.jours = T.jours || {};
-T.notesQuand = T.notesQuand || {}; // quand chaque commentaire a été touché : en cas de conflit entre appareils, le plus récent gagne        // nombre de morceaux jugés par jour
+T.notesQuand = T.notesQuand || {};
+T.quand = T.quand || {}; T.effaces = T.effaces || {}; // quand chaque commentaire a été touché : en cas de conflit entre appareils, le plus récent gagne        // nombre de morceaux jugés par jour
 T.objectif = T.objectif || 30;
 T.duree = T.duree || { ms: 0, n: 0 }; // temps moyen passé par morceau
 const L = () => T.listes[T.active];
@@ -454,13 +461,18 @@ function construireMix() {
   return m;
 }
 // une décision prise dans Random (ou son annulation) vaut aussi dans chaque playlist qui contient le morceau
+function horodater(k, id, efface) {
+  const cle = k + '|' + id, t = Date.now();
+  T.quand[cle] = t;
+  if (efface) T.effaces[cle] = t; else delete T.effaces[cle];
+}
 function refleter(id, v, avant) {
   const autres = {};
   for (const [k, l] of SOURCES()) {
     if (!l.ids.includes(id)) continue;
-    if (avant) { if (avant[k]) l.decisions[id] = avant[k]; else delete l.decisions[id]; continue; }
+    if (avant) { if (avant[k]) l.decisions[id] = avant[k]; else delete l.decisions[id]; horodater(k, id, !avant[k]); continue; }
     autres[k] = l.decisions[id] || null;
-    l.decisions[id] = v;
+    l.decisions[id] = v; horodater(k, id);
     const inf = T.listes[MIX].infos[id];
     if (inf && !l.infos[id]) l.infos[id] = inf;
   }
@@ -790,7 +802,7 @@ function decider(v) {
   if (!courant) return;
   const l = L();
   const prev = l.decisions[courant];
-  l.decisions[courant] = v;
+  l.decisions[courant] = v; horodater(T.active, courant);
   if (v !== 'oui') delete T.tard[courant];
   const h = { id: courant, prev };
   if (T.active === MIX) h.autres = refleter(courant, v);
@@ -826,6 +838,7 @@ function annuler() {
   const id = typeof h === 'string' ? h : h.id;
   const prev = typeof h === 'string' ? undefined : h.prev;
   if (prev) l.decisions[id] = prev; else delete l.decisions[id];
+  horodater(T.active, id, !prev);
   if (T.active === MIX && h.autres) refleter(id, null, h.autres);
   if (T.jours[jourCle()] > 0 && !prev) T.jours[jourCle()]--;
   sauver();
@@ -1096,7 +1109,7 @@ $('#revue').addEventListener('click', e => {
   if (e.target.closest('[data-aller]')) return aller(id);
   if (e.target.closest('[data-coeur]')) { if (T.coeurs[id]) delete T.coeurs[id]; else T.coeurs[id] = true; sauver(); return rendreRevue(true); }
   const b = e.target.closest('[data-v]');
-  if (b) { l.decisions[id] = b.dataset.v; sauver(); rendreRevue(true); }
+  if (b) { l.decisions[id] = b.dataset.v; horodater(T.active, id); sauver(); rendreRevue(true); }
 });
 $('#revue').addEventListener('input', e => {
   const t = e.target.closest('[data-note]'); if (!t) return;
@@ -1134,9 +1147,17 @@ function fusionnerEtat(J) {
     if (!ici) { T.listes[k] = lj; nouveaux += Object.keys(lj.decisions || {}).length; continue; }
     if (lj.nom && !ici.nom) ici.nom = lj.nom;
     (lj.ids || []).forEach(id => { if (!ici.ids.includes(id)) ici.ids.push(id); });
-    for (const [id, d] of Object.entries(lj.decisions || {})) {
-      const a = ici.decisions[id];
-      if (!a || (JUGE(d) && !JUGE(a))) { ici.decisions[id] = d; if (JUGE(d)) nouveaux++; }
+    const rq = J.quand || {}, re = J.effaces || {};
+    const ids = new Set([...Object.keys(lj.decisions || {}), ...Object.keys(re).filter(c => c.startsWith(k + '|')).map(c => c.slice(k.length + 1))]);
+    for (const id of ids) {
+      const cle = k + '|' + id, d = (lj.decisions || {})[id], a = ici.decisions[id];
+      const tr = rq[cle] || 0, tl = T.quand[cle] || 0;
+      if (tr > tl) {
+        // l'autre appareil a touché ce morceau plus récemment : son choix (ou son annulation) l'emporte
+        if (re[cle] && !d) { if (a) { delete ici.decisions[id]; nouveaux++; } T.effaces[cle] = re[cle]; }
+        else if (d) { if (a !== d) { ici.decisions[id] = d; if (JUGE(d)) nouveaux++; } delete T.effaces[cle]; }
+        T.quand[cle] = tr;
+      } else if (tr === tl && d && !T.effaces[cle] && (!a || (JUGE(d) && !JUGE(a)))) { ici.decisions[id] = d; if (JUGE(d)) nouveaux++; }
     }
     for (const [id, inf] of Object.entries(lj.infos || {})) if (!ici.infos[id]) ici.infos[id] = inf;
     if (lj.complet === false && ici.ids.length < (lj.ids || []).length) ici.complet = false;
@@ -1153,7 +1174,7 @@ function fusionnerEtat(J) {
   for (const [j, n] of Object.entries(J.jours || {})) T.jours[j] = Math.max(T.jours[j] || 0, n);
   T.active = T.active && T.listes[T.active] ? T.active : (J.active && T.listes[J.active] ? J.active : null);
   if (T.active === MIX) construireMix();
-  sauver(); rendreListes(); majObjectif();
+  sauver(); rendreListes(); majObjectif(); if (courant) majCompteurs();
   if (!$('#voile').hidden) rendreRevue();
   return nouveaux;
 }
@@ -1570,4 +1591,91 @@ if (nTries) $('#memoire').textContent = `${nTries} morceau${nTries > 1 ? 'x' : '
 // la dernière playlist collée revient toute seule : il n'y a plus qu'à appuyer sur Charger
 if (T.derniere) $('#entree').value = T.derniere;
 if (T.active && T.listes[T.active]) $('#entree').placeholder = 'Colle une nouvelle playlist, ou la même pour la reprendre là où tu t\'es arrêté.';
+
+
+/* ─────────── synchro automatique par GitHub (un gist secret) ───────────
+   Le jeton n'est jamais dans le site : il est collé par toi et reste dans ce navigateur. */
+const FICHIER = 'table-de-tri.txt';
+const gh = (chemin, opts = {}) => fetch('https://api.github.com' + chemin, Object.assign({}, opts, {
+  headers: Object.assign({ Authorization: 'Bearer ' + sync.token, Accept: 'application/vnd.github+json' }, opts.body ? { 'Content-Type': 'application/json' } : {})
+}));
+function etatSync(t) { $('#sync-etat').textContent = t ? '· ' + t : ''; }
+function majSyncUI() {
+  $('#sync-off').hidden = !!sync; $('#sync-on').hidden = !sync;
+  if (!sync) etatSync('désactivée');
+}
+async function lireDistant() {
+  const r = await gh('/gists/' + sync.gist, { cache: 'no-store' });
+  if (r.status === 401) throw new Error('jeton');
+  if (!r.ok) throw new Error('reseau');
+  const g = await r.json(), f = g.files && g.files[FICHIER];
+  if (!f) return null;
+  const txt = f.truncated ? await (await fetch(f.raw_url, { cache: 'no-store' })).text() : f.content;
+  return estCode(txt) ? depuisCode(txt) : null;
+}
+async function synchroniser(muetteSiErreur) {
+  if (!sync || syncEnCours || muet) return;
+  syncEnCours = true; etatSync('en cours…');
+  try {
+    const distant = await lireDistant();
+    if (distant) {
+      const avant = JSON.stringify(T);
+      sync.pause = true; fusionnerEtat(distant); sync.pause = false;
+      if (JSON.stringify(T) !== avant && !courant) rendreListes();
+    }
+    const r = await gh('/gists/' + sync.gist, { method: 'PATCH', body: JSON.stringify({ files: { [FICHIER]: { content: await versCode() } } }) });
+    if (!r.ok) throw new Error(r.status === 401 ? 'jeton' : 'reseau');
+    syncDerniere = Date.now();
+    etatSync('à jour (' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')');
+  } catch (e) {
+    sync.pause = false;
+    etatSync(e.message === 'jeton' ? 'jeton refusé : recolle-le' : 'hors ligne, nouvel essai plus tard');
+    if (!muetteSiErreur && e.message === 'jeton') toast('Synchro : GitHub refuse le jeton.');
+  }
+  syncEnCours = false;
+}
+function planifierSynchro() {
+  if (!sync || sync.pause) return;
+  clearTimeout(syncMinuterie);
+  syncMinuterie = setTimeout(() => synchroniser(true), 3000);
+}
+$('#sync-activer').addEventListener('click', async () => {
+  const v = $('#sync-cle').value.trim();
+  if (!v) return toast('Colle ton jeton GitHub ou le code d\'appairage.');
+  try {
+    if (v.startsWith('MDSYNC:')) {
+      const [token, gist] = atob(v.slice(7)).split('|');
+      sync = { token, gist };
+    } else {
+      sync = { token: v, gist: null };
+      const r = await gh('/gists', { method: 'POST', body: JSON.stringify({ public: false, description: 'Music Discovery · table de tri (synchro)', files: { [FICHIER]: { content: await versCode() } } }) });
+      if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'jeton' : 'reseau');
+      sync.gist = (await r.json()).id;
+    }
+    localStorage.setItem(SYNC, JSON.stringify({ token: sync.token, gist: sync.gist }));
+    $('#sync-cle').value = '';
+    majSyncUI();
+    await synchroniser();
+    toast(v.startsWith('MDSYNC:') ? 'Synchro activée : cet appareil est relié à l\'autre.' : 'Synchro activée. Copie le code d\'appairage pour ton autre appareil.');
+  } catch (e) {
+    sync = null; majSyncUI();
+    toast(e.message === 'jeton' ? 'GitHub refuse ce jeton : vérifie qu\'il a le droit « Gists ».' : 'Impossible de joindre GitHub pour l\'instant.');
+  }
+});
+$('#sync-maintenant').addEventListener('click', () => synchroniser());
+$('#sync-appairage').addEventListener('click', async () => {
+  const code = 'MDSYNC:' + btoa(sync.token + '|' + sync.gist);
+  try { await navigator.clipboard.writeText(code); toast('Code d\'appairage copié. Colle-le sur l\'autre appareil, puis « Activer ».'); }
+  catch (e) { $('#sync-cle').value = code; toast('Copie refusée : le code est dans le champ, copie-le à la main.'); }
+});
+$('#sync-arreter').addEventListener('click', () => {
+  localStorage.removeItem(SYNC); sync = null; majSyncUI();
+  toast('Synchro arrêtée sur cet appareil. Ta progression reste ici.');
+});
+majSyncUI();
+if (sync) {
+  synchroniser(true);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - syncDerniere > 5000) synchroniser(true); });
+  setInterval(() => { if (document.visibilityState === 'visible') synchroniser(true); }, 60000);
+}
 })();
