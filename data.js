@@ -847,9 +847,9 @@ const MORCEAUX = [
     tags: ["soul", "chicago", "doux", "groove"],
     energie: 3, etrange: 3, danse: 4 },
 
-  { titre: "Pernambuco", artiste: "Luiz Bonfá", album: "",
-    lien: "https://music.youtube.com/watch?v=pEm8pFlF0d4", note: "Il suffit d'une guitare (ou plus)",
-    ambiance: "soleil", style: "Guitare brésilienne", bpm: 120, voix: "instru",
+  { titre: "Perdido de Amor (Lost in Love)", artiste: "Luiz Bonfá", album: "",
+    lien: "https://music.youtube.com/watch?v=JdgIv2kwmBU", note: "Il suffit d'une guitare (ou plus)",
+    ambiance: "soleil", style: "Guitare brésilienne", bpm: 110, voix: "instru",
     tags: ["bresil", "guitare", "bossa", "acoustique"],
     energie: 4, etrange: 4, danse: 4 },
 
@@ -1228,8 +1228,8 @@ const MORCEAUX = [
     tags: ["rap", "lo-fi", "soul", "tde"],
     energie: 3, etrange: 5, danse: 4 },
 
-  { titre: "Il est fou ce monde", artiste: "Le Rat Luciano", album: "Mode de vie… béton style",
-    lien: "https://music.youtube.com/watch?v=xW0fRKvtIik", note: "Et il est encore plus fou ce monde",
+  { titre: "A bas les illusions", artiste: "Le Rat Luciano", album: "Mode de vie… béton style",
+    lien: "https://music.youtube.com/watch?v=R2RYr1xz-js",
     ambiance: "bitume", style: "Rap marseillais", annee: 2000, bpm: 90, voix: "rap",
     tags: ["rap", "rap français", "marseille", "fonky family"],
     energie: 5, etrange: 5, danse: 4 },
@@ -1879,6 +1879,157 @@ const MORCEAUX = [
     tags: ["classique", "chœur", "mozart"],
     energie: 1, etrange: 2, danse: 0 },
 
+  // ajouts du 29 nov. au soir (Random)
+  { titre: "Se É Tarde Me Perdoa (Forgive Me If I'm Late)", artiste: 'Quincy Jones Orchestra', album: 'Big Band Bossa Nova',
+    lien: "https://music.youtube.com/watch?v=72UeDye6yGw",
+    ambiance: "soleil", style: 'Bossa nova big band', annee: 1962, bpm: 120, voix: "instru",
+    tags: ["bossa", "jazz", "big band", "bresil"],
+    energie: 4, etrange: 3, danse: 5 },
+
+  { titre: 'Know Your Enemy', artiste: 'Rage Against The Machine', album: 'Rage Against The Machine',
+    lien: "https://music.youtube.com/watch?v=JkmhKxT865I", note: 'Quand faut faire la vaisselle',
+    ambiance: "electrique", style: 'Rap metal', annee: 1992, bpm: 92, voix: "chant",
+    tags: ["rock", "metal", "rap metal", "colère"],
+    energie: 9, etrange: 4, danse: 6 },
+
+  { titre: 'Hanen', artiste: 'Carthago', album: '',
+    lien: "https://music.youtube.com/watch?v=HAngN0DqwZ8", note: 'Bravo la Tunisie',
+    ambiance: "ailleurs", style: 'Rock psyché tunisien', bpm: 110, voix: "chant",
+    tags: ["tunisie", "psyché", "rock", "monde"],
+    energie: 6, etrange: 8, danse: 5 },
+
+  { titre: 'Cardboard Box', artiste: 'FLO', album: 'The Lead',
+    lien: "https://music.youtube.com/watch?v=1MMWSE5y1Ms", note: 'Le nom du groupe me fume à chaque fois',
+    ambiance: "soleil", style: 'R&B girl group', annee: 2022, bpm: 96, voix: "chant",
+    tags: ["r&b", "pop", "2000s revival"],
+    energie: 5, etrange: 4, danse: 6 },
+
+  { titre: 'Kim Jong-il', artiste: 'Ninho', album: '',
+    lien: "https://music.youtube.com/watch?v=FAN5G3doZgY",
+    ambiance: "bitume", style: 'Rap français', bpm: 140, voix: "rap",
+    tags: ["rap", "rap français", "trap"],
+    energie: 7, etrange: 4, danse: 6 },
+
+  { titre: 'Once Upon a Time in America (Live)', artiste: 'Ennio Morricone', album: '',
+    lien: "https://music.youtube.com/watch?v=Ga51P5qk29g", note: 'Un peu tap-in mais juste écoutez',
+    ambiance: "epopee", style: 'Musique de film, live', bpm: 70, voix: "instru",
+    tags: ["musique de film", "orchestre", "morricone", "live"],
+    energie: 3, etrange: 2, danse: 0 },
+
+  { titre: 'All the Way Around', artiste: 'Marvin Gaye', album: 'I Want You',
+    lien: "https://music.youtube.com/watch?v=ESBx19pONLg", note: 'Son plus grand album',
+    ambiance: "soleil", style: 'Soul sensuelle', annee: 1976, bpm: 100, voix: "chant",
+    tags: ["soul", "funk", "70s", "motown"],
+    energie: 5, etrange: 3, danse: 6 },
+
+  { titre: 'Happy Together', artiste: 'The Turtles', album: 'Happy Together',
+    lien: "https://music.youtube.com/watch?v=BqZ6sRHpWIk",
+    ambiance: "electrique", style: 'Pop sixties', annee: 1967, bpm: 120, voix: "chant",
+    tags: ["pop", "60s", "sunshine pop"],
+    energie: 6, etrange: 2, danse: 5 },
+
+  { titre: 'Luxury Tax', artiste: 'Rick Ross', album: 'Mastermind',
+    lien: "https://music.youtube.com/watch?v=6B2SBCG5Iyw",
+    ambiance: "bitume", style: 'Rap luxueux', annee: 2014, bpm: 74, voix: "rap",
+    tags: ["rap", "maybach", "luxe"],
+    energie: 6, etrange: 3, danse: 4 },
+
+  { titre: 'I Love You So (Acoustic)', artiste: 'The Walters', album: '',
+    lien: "https://music.youtube.com/watch?v=qiREsMOe1_o",
+    ambiance: "brume", style: 'Indie acoustique', bpm: 80, voix: "chant",
+    tags: ["indie", "acoustique", "doux"],
+    energie: 2, etrange: 3, danse: 1 },
+
+  { titre: 'iéééé', artiste: 'Urde', album: '',
+    lien: "https://music.youtube.com/watch?v=BJzxBxV2qeA", note: 'Son meilleur titre, bravo reallyraw',
+    ambiance: "bitume", style: 'Rap français', bpm: 140, voix: "rap",
+    tags: ["rap", "rap français", "underground"],
+    energie: 7, etrange: 7, danse: 5 },
+
+  { titre: 'Splash Waterfalls', artiste: 'Ludacris', album: 'Chicken-n-Beer',
+    lien: "https://music.youtube.com/watch?v=v7ay8nWj4uM", note: 'Pardon mais la prod',
+    ambiance: "bitume", style: "Rap R&B d'Atlanta", annee: 2004, bpm: 96, voix: "rap",
+    tags: ["rap", "atlanta", "r&b", "dirty south"],
+    energie: 5, etrange: 4, danse: 6 },
+
+  { titre: 'INTÉRIEUR CUIR', artiste: 'Alpha Wann', album: '',
+    lien: "https://music.youtube.com/watch?v=BggYRBcePLY", note: 'Bout it, bout it',
+    ambiance: "bitume", style: 'Rap français', bpm: 90, voix: "rap",
+    tags: ["rap", "rap français", "egotrip"],
+    energie: 6, etrange: 4, danse: 5 },
+
+  { titre: 'How to Roll a Blunt', artiste: 'Redman', album: 'Whut? Thee Album',
+    lien: "https://music.youtube.com/watch?v=CnGn1VMUsyc",
+    ambiance: "bitume", style: 'Rap new-yorkais', annee: 1992, bpm: 95, voix: "rap",
+    tags: ["rap", "90s", "boom bap", "new jersey"],
+    energie: 6, etrange: 6, danse: 6 },
+
+  { titre: 'Black Ego', artiste: 'Digable Planets', album: 'Blowout Comb',
+    lien: "https://music.youtube.com/watch?v=HTm5zue_h94", debut: 62,
+    ambiance: "bitume", style: 'Rap jazz', annee: 1994, bpm: 92, voix: "rap",
+    tags: ["rap", "jazz rap", "90s"],
+    energie: 4, etrange: 5, danse: 6 },
+
+  { titre: 'Out Loud', artiste: 'Syd', album: 'Broken Hearts Club',
+    lien: "https://music.youtube.com/watch?v=s79c75fhBQg", note: 'Toujours dans la lover music',
+    ambiance: "brume", style: 'R&B lover', annee: 2022, bpm: 85, voix: "chant",
+    tags: ["r&b", "lover music", "doux"],
+    energie: 3, etrange: 4, danse: 4 },
+
+  { titre: 'Our House', artiste: 'Crosby, Stills, Nash & Young', album: 'Déjà Vu',
+    lien: "https://music.youtube.com/watch?v=tKYjUn-SBcg",
+    ambiance: "soleil", style: 'Folk rock', annee: 1970, bpm: 85, voix: "chant",
+    tags: ["folk", "70s", "douceur"],
+    energie: 2, etrange: 2, danse: 1 },
+
+  { titre: 'Woke Up This Morning (Chosen One Mix)', artiste: 'A3', album: 'Exile on Coldharbour Lane',
+    lien: "https://music.youtube.com/watch?v=slpCmg53qkU", note: "Je l'ai connu avec les Simpson avant les Sopranos",
+    ambiance: "electrique", style: 'Blues électro', annee: 1997, bpm: 100, voix: "chant",
+    tags: ["blues", "générique", "série", "sopranos"],
+    energie: 6, etrange: 6, danse: 5 },
+
+  { titre: 'Weightless', artiste: 'Marconi Union', album: 'Weightless',
+    lien: "https://music.youtube.com/watch?v=xuDhu7aNH4M", note: 'Le son est scientifiquement fait pour apaiser', long: true,
+    ambiance: "brume", style: 'Ambient', annee: 2011, bpm: 60, voix: "instru",
+    tags: ["ambient", "calme", "sommeil"],
+    energie: 1, etrange: 5, danse: 0 },
+
+  { titre: 'Cantina Band', artiste: 'John Williams', album: 'Star Wars: A New Hope',
+    lien: "https://music.youtube.com/watch?v=Y7vJVKsDfn4", note: 'Découvert grâce au jeu sur Wii, vrai banger',
+    ambiance: "epopee", style: 'Musique de film, swing', annee: 1977, bpm: 140, voix: "instru",
+    tags: ["musique de film", "star wars", "swing", "jeu vidéo"],
+    energie: 6, etrange: 5, danse: 6 },
+
+  { titre: 'Prelude (Blow Out)', artiste: 'Orchestra Sinfonica di Milano Giuseppe Verdi', album: 'Blow Out',
+    lien: "https://music.youtube.com/watch?v=3mE0h9HP_Ws",
+    ambiance: "epopee", style: 'Musique de film (Pino Donaggio)', annee: 1981, bpm: 70, voix: "instru",
+    tags: ["musique de film", "orchestre", "de palma"],
+    energie: 3, etrange: 4, danse: 0 },
+
+  { titre: 'Malik al mawt', artiste: 'Népal', album: '',
+    lien: "https://music.youtube.com/watch?v=Vmd85CyDW3s",
+    ambiance: "bitume", style: 'Rap français', bpm: 90, voix: "rap",
+    tags: ["rap", "rap français", "nepal"],
+    energie: 5, etrange: 6, danse: 3 },
+
+  { titre: 'Wounded Bird', artiste: 'Graham Nash', album: 'Songs for Beginners',
+    lien: "https://music.youtube.com/watch?v=ZyoxixDt75E",
+    ambiance: "brume", style: 'Folk', annee: 1971, bpm: 90, voix: "chant",
+    tags: ["folk", "70s", "acoustique"],
+    energie: 2, etrange: 3, danse: 1 },
+
+  { titre: 'One Hundred Ways', artiste: 'Quincy Jones Orchestra', album: 'The Dude',
+    lien: "https://music.youtube.com/watch?v=BVqHA9Bb8jo", note: 'Kiffeur land',
+    ambiance: "soleil", style: 'Soul ballade', annee: 1981, bpm: 70, voix: "chant",
+    tags: ["soul", "ballade", "80s", "quincy jones"],
+    energie: 3, etrange: 2, danse: 3 },
+
+  { titre: 'On My Mind', artiste: 'Diplo', album: '',
+    lien: "https://music.youtube.com/watch?v=2I6YPGZCISw", note: 'La répétition joue sur le cerveau',
+    ambiance: "piste", style: 'House', bpm: 124, voix: "chant",
+    tags: ["house", "électro", "club"],
+    energie: 7, etrange: 4, danse: 8 },
+
   { titre: "Elevator Music (DJ set)", artiste: "Zack Fox", album: "Elevator Music",
     lien: "https://music.youtube.com/watch?v=iVZkcDOal7w", passages: ["15:19-16:18", "57:33-1:01:12"],
     ambiance: "bitume", style: "DJ set R&B et rap", bpm: 95, voix: "chant",
@@ -1889,6 +2040,14 @@ const MORCEAUX = [
 /* Les morceaux retirés exprès (ancienne version, doublon…) : la table de tri
    ne les repropose plus et ne les renvoie plus à Claude. */
 const RETIRES = [
+  "https://music.youtube.com/watch?v=pEm8pFlF0d4", // Luiz Bonfá, Pernambuco (remplacé par Perdido de Amor le 29 nov.)
+  "https://music.youtube.com/watch?v=xW0fRKvtIik", // Le Rat Luciano, Il est fou ce monde (remplacé par A bas les illusions le 29 nov.)
+  "https://music.youtube.com/watch?v=pAoxRExDWNg", // Morricone, Once Upon a Time in America (Live), doublon
+  "https://music.youtube.com/watch?v=xVgAnCzWJcw", // Project Pat, lecture intégrée refusée (en attente d'un autre lien)
+  "https://music.youtube.com/watch?v=tHgKe-J5t3o", // Son Lux, Waymond Cries, lecture intégrée refusée (en attente d'un autre lien)
+  "https://music.youtube.com/watch?v=ZshgEA1jkac", // The Putz, pas le bon morceau
+  "https://music.youtube.com/watch?v=wC2K5xiBj1I", // João Gilberto, Estate, chaîne non officielle (déjà sur le site)
+  "https://music.youtube.com/watch?v=yetGML1gWow", // UGK, Int'l Players Anthem, autre vidéo (déjà sur le site)
   "https://music.youtube.com/watch?v=NEbKHRkBwSc", // La nuit (Seth Gueko), retiré le 9 nov.
   "https://music.youtube.com/watch?v=UGDQVZ4caR0", // Oh! Tengo Suerte, version courte (remplacée)
   "https://music.youtube.com/watch?v=QmH60FrHzO4", // HOWWEFLOW, audio (remplacé par le clip)
