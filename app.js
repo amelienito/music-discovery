@@ -38,6 +38,10 @@ function idYouTube(lien) {
   return m ? m[1] : null;
 }
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+// « 57:33-1:01:12 » → [3453, 3672] : les passages d'une longue vidéo (un DJ set…) à jouer, dans l'ordre
+const enSecondes = x => String(x).trim().split(':').reduce((a, b) => a * 60 + (parseFloat(b) || 0), 0);
+const lirePassages = l => Array.isArray(l) ? l.map(p => Array.isArray(p) ? p.map(Number) : String(p).split(/\s*[-–]\s*/).map(enSecondes))
+  .filter(p => p.length === 2 && isFinite(p[0]) && p[1] > p[0]) : null;
 // certains titres ne sont faits que de caractères invisibles (ㅤㅤㅤ) : on affiche alors « Sans titre »
 const titreVisible = t => String(t || '').replace(/[\s\u3164\u115F\u1160\uFFA0\u2800\u200B-\u200F\u2060\uFEFF]/g, '') ? String(t).trim() : 'Sans titre';
 
@@ -59,6 +63,7 @@ const BANQUE = (typeof MORCEAUX !== 'undefined' ? MORCEAUX : []).map((m, i) => {
     // une version « bonus » en priorité (ex. Azucar avec son intro alternative), et la version classique en secours, avec son propre commentaire
     secours: m.secours && idYouTube(m.secours.lien) ? { yt: idYouTube(m.secours.lien), note: String(m.secours.note || '').trim() } : null,
     ytPrincipal: idYouTube(m.lien),
+    passages: lirePassages(m.passages),
     // deux versions d'un même morceau (radio edit, version longue…) ne s'enchaînent jamais
     version: Pochettes.normaliser(Pochettes.artistePrincipal(m.artiste)) + '|' + Pochettes.normaliser(String(m.titre).replace(/\s*[([].*?[)\]]\s*/g, ' ')),
     // les morceaux qui cognent sont joués un peu moins fort, pour ne pas surprendre
@@ -676,6 +681,7 @@ function jouerMorceau(m, debut = 0) {
   if (m.secours && S.injouables.has(m.yt)) basculerSecours(m);
   // certaines vidéos démarrent plus loin (ex. endlessly de Chanpan à 0:25)
   if (!debut && m.debut && m.yt === m.ytPrincipal) debut = num(m.debut, 0);
+  if (!debut && passagesDe(m)) debut = m.passages[0][0];
   arreterExtrait();
   clearTimeout(demarrage);
   S.joue = m.id;
@@ -767,6 +773,27 @@ setInterval(() => {
   if (S.lecture !== 'yt' || !lecteurPret || S.finTraitee || !S.joue) return;
   try { if (lecteur.getPlayerState() === YT.PlayerState.ENDED) finDuMorceau(); } catch (e) {}
 }, 1500);
+// une vidéo à passages : on joue le premier, on saute au suivant, et après le dernier on passe au morceau d'après
+const passagesDe = m => m && m.passages && m.passages.length && m.yt === m.ytPrincipal ? m.passages : null;
+setInterval(() => {
+  if (S.lecture !== 'yt' || !lecteurPret || S.finTraitee || !S.joue) return;
+  const P = passagesDe(parId[S.joue]); if (!P) return;
+  let t = 0, st = -1;
+  try { t = lecteur.getCurrentTime() || 0; st = lecteur.getPlayerState(); } catch (e) { return; }
+  if (st !== YT.PlayerState.PLAYING || t < 1) return;   // pendant une pub, le morceau reste à 0 : on ne touche à rien
+  for (const [a, b] of P) {
+    if (t < a - 1.5) { try { lecteur.seekTo(a, true); } catch (e) {} return; }
+    if (t < b) return;
+  }
+  try { lecteur.stopVideo(); } catch (e) {}   // stop, pas pause : une pause serait prise pour un geste de l'auditeur
+  finDuMorceau();
+}, 400);
+// le temps affiché d'une vidéo à passages : celui écoulé dans les passages (0:00 au début du premier)
+function tempsEcoute(t) {
+  const P = passagesDe(parId[S.joue]); if (!P || S.lecture !== 'yt') return t;
+  let e = 0; for (const [a, b] of P) { if (t >= b) e += b - a; else { if (t > a) e += t - a; break; } }
+  return e;
+}
 // une vraie pause : le perso du salon ne déprime qu'au bout de deux secondes et demie (un simple accroc ne compte pas)
 function marquerPause() {
   S.pauseVoulue = true; S.pauseA = Date.now();
@@ -948,7 +975,7 @@ addEventListener('resize', majVideo);
 // le temps qui passe : la chaîne, et la barre des extraits sur la chaîne
 setInterval(() => {
   if (S.vue !== 'machine' || !S.joue || !S.lecture) return;
-  const [t] = tempsActuel();
+  const t = tempsEcoute(tempsActuel()[0]);
   $('#lcd-temps').textContent = $('#etq-temps').textContent = `${deux(t / 60)}:${deux(t % 60)}`;
   const pt = $('#plein-temps'); if (pt) pt.textContent = $('#lcd-temps').textContent;
   if (t >= 40 && S.enLecture) montrerAide();
@@ -1311,7 +1338,7 @@ function pullUp(relancer = false) {
     S.pullMinuteur = setTimeout(() => {
       S.pullJusqua = 0;
       try {
-        if (S.lecture === 'yt' && lecteurPret) { lecteur.seekTo(0, true); lecteur.playVideo(); }
+        if (S.lecture === 'yt' && lecteurPret) { const P = passagesDe(parId[S.joue]); lecteur.seekTo(P ? P[0][0] : 0, true); lecteur.playVideo(); }
         else if (S.lecture === 'extrait') { audioLecture.currentTime = 0; audioLecture.play().catch(() => {}); }
       } catch (e) {}
       S.pauseVoulue = false; appliquerVolume(); majEtat();

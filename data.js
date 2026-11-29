@@ -28,6 +28,9 @@
      long     true pour un morceau de 20 minutes et plus (simple repère).
      pochette 'maison' si la pochette trouvée en ligne est fausse.
      debut    en secondes, si la vidéo doit démarrer plus loin (ex. 25).
+     passages pour une longue vidéo (un DJ set…) : les moments à jouer, dans
+              l'ordre, puis on passe au morceau suivant.
+              Ex : passages: ["15:19-16:18", "57:33-1:01:12"]
      secours  { lien, note } : une autre version si la première ne passe
               pas, avec son propre commentaire.
      bandcamp le lien Bandcamp du morceau, s'il y est. Il apparaît dans
@@ -1875,6 +1878,12 @@ const MORCEAUX = [
     ambiance: "brume", style: "Chœur", bpm: 60, voix: "chant",
     tags: ["classique", "chœur", "mozart"],
     energie: 1, etrange: 2, danse: 0 },
+
+  { titre: "Elevator Music (DJ set)", artiste: "Zack Fox", album: "Elevator Music",
+    lien: "https://music.youtube.com/watch?v=iVZkcDOal7w", passages: ["15:19-16:18", "57:33-1:01:12"],
+    ambiance: "bitume", style: "DJ set R&B et rap", bpm: 95, voix: "chant",
+    tags: ["dj set", "r&b", "rap", "zack fox"],
+    energie: 5, etrange: 5, danse: 6 },
 ];
 
 /* Les morceaux retirés exprès (ancienne version, doublon…) : la table de tri
